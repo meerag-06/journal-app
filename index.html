@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inkwell — Your Private Universe</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="cosmos-bg">
+    <canvas id="starfield"></canvas>
+  </div>
+
+  <div class="login-split">
+    <!-- Left panel: visual -->
+    <div class="visual-panel">
+      <div class="floating-cards">
+        <div class="preview-card card-1">
+          <div class="card-date">June 12</div>
+          <div class="card-mood mood-happy">😌</div>
+          <div class="card-text">"Today felt like the first page of something great..."</div>
+        </div>
+        <div class="preview-card card-2">
+          <div class="card-date">May 30</div>
+          <div class="card-mood mood-calm">🌙</div>
+          <div class="card-text">"The rain on the window reminded me of old summers..."</div>
+        </div>
+        <div class="preview-card card-3">
+          <div class="card-date">May 18</div>
+          <div class="card-mood mood-fire">🔥</div>
+          <div class="card-text">"I finished what I started three years ago..."</div>
+        </div>
+      </div>
+      <div class="brand-tagline">
+        <h1 class="brand-name">Inkwell</h1>
+        <p class="brand-sub">Your thoughts, your universe.</p>
+      </div>
+    </div>
+
+    <!-- Right panel: auth -->
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="auth-toggle">
+          <button class="toggle-btn active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+          <button class="toggle-btn" id="registerTab" onclick="switchTab('register')">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form">
+          <h2 class="form-title">Welcome back</h2>
+          <p class="form-subtitle">Open to your last thought…</p>
+
+          <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="your_username" autocomplete="off"/>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••"/>
+          </div>
+          <div class="error-msg" id="loginError"></div>
+          <button class="submit-btn" onclick="handleLogin()">
+            <span>Enter Inkwell</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="switch-hint">No account? <a href="#" onclick="switchTab('register')">Create one free</a></p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="auth-form hidden">
+          <h2 class="form-title">Begin your story</h2>
+          <p class="form-subtitle">Every universe starts with a first word.</p>
+
+          <div class="input-group">
+            <label>Display Name</label>
+            <input type="text" id="regName" placeholder="e.g. Nova" autocomplete="off"/>
+          </div>
+          <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="regUsername" placeholder="your_username" autocomplete="off"/>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Choose a strong password"/>
+          </div>
+          <div class="input-group">
+            <label>Pick your avatar</label>
+            <div class="avatar-picker" id="avatarPicker">
+              <span class="av-opt selected" data-av="🌙">🌙</span>
+              <span class="av-opt" data-av="⭐">⭐</span>
+              <span class="av-opt" data-av="🪐">🪐</span>
+              <span class="av-opt" data-av="🌊">🌊</span>
+              <span class="av-opt" data-av="🦋">🦋</span>
+              <span class="av-opt" data-av="🔮">🔮</span>
+              <span class="av-opt" data-av="🌸">🌸</span>
+              <span class="av-opt" data-av="⚡">⚡</span>
+            </div>
+          </div>
+          <div class="error-msg" id="regError"></div>
+          <button class="submit-btn" onclick="handleRegister()">
+            <span>Create My Journal</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="switch-hint">Have an account? <a href="#" onclick="switchTab('login')">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
